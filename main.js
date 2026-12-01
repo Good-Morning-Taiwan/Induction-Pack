@@ -3,7 +3,7 @@ const buttons = document.querySelectorAll("[data-page]");
 const menu = document.querySelector("#page-navigation");
 const menuToggle = document.querySelector(".menu-toggle");
 const menuClose = document.querySelector(".menu-close");
-const mobileMenuQuery = window.matchMedia("(max-width: 700px)");
+const mobileMenuQuery = window.matchMedia("(max-width: 1024px)");
 
 const setMenuState = (isOpen) => {
   document.body.classList.toggle("menu-open", isOpen);
