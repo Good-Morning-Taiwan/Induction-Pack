@@ -276,19 +276,19 @@ header > p:not(.kicker) {
   background: #fff;
   box-shadow: 0 14px 35px #9b503812;
 }
-.place-no {
-  width: 68px;
-  height: 68px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  color: #fff;
-  background: var(--red);
-  font-size: 1.75rem;
-  font-weight: 900;
+.temple-photo {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 16px 42px #173b3a1a;
 }
-.place-no.pink {
-  background: #e27782;
+.temple-photo img {
+  width: 100%;
+  height: clamp(300px, 35vw, 480px);
+  display: block;
+  object-fit: cover;
 }
 .label {
   margin: 0;
