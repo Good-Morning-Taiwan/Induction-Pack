@@ -32,17 +32,59 @@ mobileMenuQuery.addEventListener("change", (event) => {
   menu.setAttribute("aria-hidden", String(event.matches));
 });
 
+const STORAGE_KEY = "induction-pack:current-page";
+
+// "Arrival_Admin/index.html" -> "Arrival_Admin"
+const pageKey = (button) => button.dataset.page.split("/")[0];
+
+const findButton = (key) =>
+  Array.from(buttons).find((button) => pageKey(button) === key);
+
+const showPage = (button) => {
+  buttons.forEach((item) => item.removeAttribute("aria-current"));
+  button.setAttribute("aria-current", "page");
+  frame.title = button.dataset.title;
+
+  if (frame.getAttribute("src") !== button.dataset.page) {
+    frame.src = button.dataset.page;
+  }
+
+  const key = pageKey(button);
+  history.replaceState(null, "", `#${key}`);
+  try {
+    localStorage.setItem(STORAGE_KEY, key);
+  } catch {
+    // Storage can be unavailable (e.g. private mode); the URL hash still works.
+  }
+};
+
+const restorePage = () => {
+  let savedKey = null;
+  try {
+    savedKey = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    savedKey = null;
+  }
+  const button =
+    findButton(decodeURIComponent(location.hash.slice(1))) ||
+    findButton(savedKey);
+
+  if (button) {
+    showPage(button);
+  }
+};
+
 buttons.forEach((button) =>
   button.addEventListener("click", () => {
-    buttons.forEach((item) => item.removeAttribute("aria-current"));
-    button.setAttribute("aria-current", "page");
-    frame.src = button.dataset.page;
-    frame.title = button.dataset.title;
+    showPage(button);
 
     if (mobileMenuQuery.matches) {
       setMenuState(false);
     }
   }),
 );
+
+window.addEventListener("hashchange", restorePage);
+restorePage();
 
 menu.setAttribute("aria-hidden", String(mobileMenuQuery.matches));

@@ -681,6 +681,14 @@ aside .en {
 .env-grid p {
   margin: 8px 0;
 }
+.mini-list {
+  margin: 8px 0;
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
+}
+.mini-list li {
+  margin: 3px 0;
+}
 
 /* Residence & other laws */
 .law-list {
@@ -732,6 +740,12 @@ aside .en {
 .phone small {
   opacity: 0.85;
   font: 600 0.8rem "DM Sans", sans-serif;
+}
+.help .source-note {
+  color: var(--muted);
+}
+.help .source-note a {
+  color: var(--teal);
 }
 .official-link {
   margin-top: 22px;
