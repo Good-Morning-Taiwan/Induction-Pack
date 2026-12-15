@@ -815,3 +815,40 @@ footer .en {
   left: 46%;
   top: 6%;
 }
+@media (max-width: 1100px) {
+  .building {
+    left: 0;
+    bottom: 8%;
+    width: 180px;
+    height: 176px;
+    padding: 18px 16px 0;
+    grid-auto-rows: 30px;
+    gap: 12px;
+  }
+  .building::before {
+    top: -34px;
+    border-width: 34px;
+    border-top-width: 0;
+  }
+  .building b {
+    bottom: 10px;
+    font-size: 0.85rem;
+  }
+  .clinic {
+    right: 0;
+    top: 26%;
+    width: 92px;
+  }
+  .clinic b {
+    font-size: 1.9rem;
+  }
+  .book {
+    right: 0;
+    bottom: 0;
+    width: 120px;
+  }
+  .scene .bubble {
+    left: 44%;
+    top: 2%;
+  }
+}

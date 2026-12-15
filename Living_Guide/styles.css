@@ -927,3 +927,48 @@ footer .en {
   top: 2%;
   color: var(--coral);
 }
+@media (max-width: 1100px) {
+  .phone-shape {
+    left: 0;
+    top: 6%;
+    width: 124px;
+    height: 214px;
+    padding: 30px 14px;
+    gap: 10px;
+    border-width: 8px;
+  }
+  .phone-shape span {
+    font-size: 1.6rem;
+  }
+  .cloud {
+    right: 4%;
+    width: 140px;
+  }
+  .lantern {
+    left: 38%;
+    bottom: 2%;
+    width: 86px;
+    height: 102px;
+    font-size: 1.8rem;
+  }
+  .lantern::before,
+  .lantern::after {
+    left: 24px;
+    right: 24px;
+  }
+  .umbrella {
+    right: 0;
+    bottom: 8%;
+    width: 120px;
+    height: 60px;
+  }
+  .umbrella::after {
+    left: 57px;
+    top: 56px;
+    height: 64px;
+  }
+  .scene .bubble {
+    left: 34%;
+    top: 0;
+  }
+}
