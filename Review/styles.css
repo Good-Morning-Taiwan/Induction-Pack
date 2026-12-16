@@ -84,3 +84,36 @@ body {
     font-size: 2rem;
     font-weight: 700;
 }
+footer {
+  text-align: center;
+  color: var(--deep);
+  background: #d5f0e9;
+  font-weight: 700;
+}
+footer div{
+  padding: 75px;
+}
+.credit p{
+    gap: 25px;
+}
+.credit p:nth-of-type(1){
+    font-size: 2rem; 
+    margin: 0;
+    white-space: pre-wrap;
+}
+.credit p:nth-of-type(2){
+    font-size: 1.5rem; 
+    color: var(--muted);
+    margin: 0;
+    white-space: pre-wrap;
+}
+.special{
+    background-color: var(--deep);
+    margin: 0;
+}
+.special p:nth-of-type(1){
+    color: #fff;
+}
+.special p:nth-of-type(1){
+    color: #aee5dc;
+}
