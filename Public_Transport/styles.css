@@ -410,6 +410,27 @@ aside .en {
 .ride-grid li {
   margin: 11px 0;
 }
+.ride-wide {
+  grid-column: 1 / -1;
+}
+.bike-mode {
+  background: var(--blue);
+}
+.ride-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+}
+.ride-cols ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.ride .source-note {
+  color: var(--muted);
+}
+.ride .source-note a {
+  color: var(--teal);
+}
 .dorm {
   background: var(--paper);
 }
@@ -529,6 +550,7 @@ footer .en {
   .card-grid,
   .buy-reload,
   .ride-grid,
+  .ride-cols,
   .route-list {
     grid-template-columns: 1fr;
   }

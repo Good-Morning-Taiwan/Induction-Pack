@@ -57,7 +57,8 @@
         font-size: 0.7rem;
         letter-spacing: 0.06em;
       }
-      nav {
+      nav,
+      .nav-list {
         display: flex;
         gap: 8px;
         flex-wrap: wrap;
@@ -77,6 +78,17 @@
       .nav-link[aria-current="page"] {
         color: #fff;
         background: #168a7c;
+      }
+      @media (min-width: 1025px) and (max-width: 1640px) {
+        .nav-en {
+          display: none;
+        }
+      }
+      @media (min-width: 1025px) and (max-width: 1280px) {
+        .nav-link {
+          padding: 8px 11px;
+          font-size: 0.85rem;
+        }
       }
       .page-frame {
         width: 100%;
@@ -141,9 +153,10 @@
           display: flex;
           flex-direction: column;
           align-items: stretch;
+          flex-wrap: nowrap;
           justify-content: center;
           gap: 14px;
-          overflow-y: auto;
+          overflow: hidden;
           background: rgba(231, 246, 241, 0.46);
           -webkit-backdrop-filter: blur(18px) saturate(120%);
           backdrop-filter: blur(18px) saturate(120%);
@@ -177,7 +190,8 @@
         }
         .menu-heading {
           width: min(100%, 560px);
-          margin: 0 auto 22px;
+          flex: none;
+          margin: 0 auto 18px;
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -209,7 +223,21 @@
             sans-serif;
           cursor: pointer;
         }
+        .nav-list {
+          flex: 0 1 auto;
+          min-height: 0;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: flex-start;
+          gap: 14px;
+          margin: 0 -24px;
+          padding: 4px 24px 8px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          -webkit-overflow-scrolling: touch;
+        }
         #page-navigation .nav-link {
+          flex: none;
           width: min(100%, 560px);
           margin: 0 auto;
           padding: 18px 22px;
@@ -249,38 +277,64 @@
               ×
             </button>
           </div>
+          <div class="nav-list">
           <button
             class="nav-link"
             data-page="Daily_Shopping/index.html"
             data-title="日常採買 Daily Shopping"
             aria-current="page"
           >
-            日常採買 Shopping</button
+            日常採買 <span class="nav-en">Shopping</span></button
           ><button
             class="nav-link"
             data-page="City_Exploration/index.html"
             data-title="城市探索 City Exploration"
           >
-            城市探索 Explore</button
+            城市探索 <span class="nav-en">Explore</span></button
           ><button
             class="nav-link"
             data-page="Public_Transport/index.html"
             data-title="公共運輸 Public Transport"
           >
-            公共運輸 Transit</button
+            公共運輸 <span class="nav-en">Transit</span></button
           ><button
             class="nav-link"
             data-page="Laws_Regulations/index.html"
             data-title="生活法規 Laws &amp; Rules"
           >
-            生活法規 Laws</button
-            ><button
+            生活法規 <span class="nav-en">Laws</span></button
+          ><button
             class="nav-link"
             data-page="Review/index.html"
             data-title="心得 Review"
           >
-            心得 Review
+            心得 <span class="nav-en">Review</span></button
+          ><button
+            class="nav-link"
+            data-page="Arrival_Admin/index.html"
+            data-title="入學手續 Arrival &amp; Paperwork"
+          >
+            入學手續 <span class="nav-en">Arrival</span></button
+          ><button
+            class="nav-link"
+            data-page="Campus_Resources/index.html"
+            data-title="校園資源 Campus Resources"
+          >
+            校園資源 <span class="nav-en">Campus</span></button
+          ><button
+            class="nav-link"
+            data-page="Living_Guide/index.html"
+            data-title="在臺生活 Living in Taiwan"
+          >
+            在臺生活 <span class="nav-en">Living</span></button
+          ><button
+            class="nav-link"
+            data-page="Career_Path/index.html"
+            data-title="畢業職涯 After Graduation"
+          >
+            畢業職涯 <span class="nav-en">Career</span>
           </button>
+          </div>
         </nav>
       </header>
       <main>
