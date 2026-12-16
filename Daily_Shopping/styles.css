@@ -1,14 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
-:root {
-  --ink: #173b3a;
-  --muted: #5c7775;
-  --teal: #138a7c;
-  --dark: #08645e;
-  --coral: #ff8066;
-  --yellow: #ffc85b;
-  --cream: #fffaf0;
-  --line: #dcebe7;
-}
+/*
+ * Page styles. Colours and fonts come from shared/tokens.css.
+ */
+
 * {
   box-sizing: border-box;
 }
@@ -159,20 +152,31 @@ header > p:not(.kicker) {
   background: #fff;
   box-shadow: 0 12px 32px #1d605a12;
 }
+/* Each service card has its own colour (--c): top border and badge */
+.cards article {
+  border-top: 5px solid var(--c);
+}
 .cards article:nth-child(1) {
-  border-top: 5px solid var(--coral);
+  --c: var(--coral);
 }
 .cards article:nth-child(2) {
-  border-top: 5px solid #48b9aa;
+  --c: #48b9aa;
 }
 .cards article:nth-child(3) {
-  border-top: 5px solid var(--yellow);
+  --c: #e4a91a;
 }
 .cards article:nth-child(4) {
-  border-top: 5px solid #84bb69;
+  --c: #84bb69;
 }
-.cards article > span {
-  font-size: 2rem;
+.cards .badge {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: var(--c);
+  font: 900 1.25rem/1 var(--font-zh);
 }
 .cards h3 {
   margin: 12px 0;

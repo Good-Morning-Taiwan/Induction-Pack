@@ -1,0 +1,64 @@
+# 早安臺灣 Good Morning Taiwan
+
+A bilingual (中文／English) induction guide for international students at
+the University of Taipei. It is a static site: plain HTML, CSS and
+JavaScript with no build step. Open `index.html` in a browser to view it.
+
+## How the site is put together
+
+`index.html` is the **shell**: the top bar, the page menu and two stacked
+`<iframe>`s. Each topic is its own page in its own folder, loaded into
+those frames.
+
+```
+index.html          Shell: top bar, menu, page frames
+shell.css           Shell styles
+main.js             Shell behaviour: menu, page switching, remembering the page
+logo.png
+
+shared/
+  tokens.css        Colours and fonts for the whole site. Edit colours here.
+  guide.css         Components shared by Arrival, Campus, Living and Career
+  page.css          Typography polish, focus outline, prev/next links, back-to-top
+  page.js           Prev/next links, back-to-top, links between pages
+
+Home/               首頁 Home
+Daily_Shopping/     日常採買
+City_Exploration/   城市探索
+Public_Transport/   公共運輸
+Laws_Regulations/   生活法規
+Arrival_Admin/      入學手續
+Campus_Resources/   校園資源
+Living_Guide/       在臺生活
+Career_Path/        畢業職涯
+```
+
+Every page folder has an `index.html` and a `styles.css`. Pages load their
+CSS in this order, so later files can override earlier ones:
+
+1. `../shared/tokens.css`
+2. `../shared/guide.css` (only the four pages that use the shared components)
+3. `styles.css` (the page's own styles)
+4. `../shared/page.css`
+
+## Common edits
+
+- **Change a colour or font across the site:** edit `shared/tokens.css`.
+- **Edit a page's text:** edit that folder's `index.html`. Every section
+  has the Chinese text first, then the English in a `<p class="en">`.
+- **Link to another page from inside a page:** use
+  `<a href="../index.html#Folder_Name" target="_top">`. `shared/page.js`
+  turns it into an in-place page switch.
+- **Add a page:**
+  1. Copy an existing page folder and rename it.
+  2. Add a menu button for it in `index.html`.
+  3. Add it to the `PAGES` list in `shared/page.js`, in the same order as
+     the menu.
+
+## Conventions
+
+- 臺 is used for 臺灣, 臺北 and phrases such as 來臺／在臺／留臺. Official names
+  keep their own spelling (台灣大哥大, 台灣就業通). Everyday words such as
+  平台, 櫃台 and 服務台 keep 台.
+- Text that comes from the UTaipei Office of International Affairs is
+  credited at the bottom of the page it appears on.

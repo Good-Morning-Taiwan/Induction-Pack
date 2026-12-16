@@ -1,7 +1,37 @@
-/* Shared styles for every guide page: focus, page-to-page links, back to top. */
+/*
+ * Shared polish for every page (loaded last)
+ * ------------------------------------------------------------
+ * Typography details, keyboard focus, previous/next page links and the
+ * back-to-top button (the last two are added by shared/page.js).
+ */
 
+/* Typography */
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-emoji: text; /* draw ☀ ✈ ★ ♪ ♥ as text symbols, not emoji */
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance; /* avoid a lone character on the last line */
+}
+p,
+li {
+  text-wrap: pretty;
+}
+a {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+::selection {
+  color: var(--ink);
+  background: #ffe1a3;
+}
+
+/* Keyboard focus */
 :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
-  outline: 3px solid #f4765e;
+  outline: 3px solid var(--coral);
   outline-offset: 3px;
 }
 h1[tabindex="-1"]:focus {
@@ -11,8 +41,8 @@ h1[tabindex="-1"]:focus {
 /* Previous / next page */
 .gm-pager {
   padding: clamp(44px, 6vw, 72px) clamp(22px, 8vw, 120px);
-  background: #f9fcfb;
-  border-top: 1px solid #d9eae6;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
 }
 .gm-pager > div {
   max-width: 1180px;
@@ -25,9 +55,9 @@ h1[tabindex="-1"]:focus {
   padding: 20px 24px;
   display: grid;
   gap: 2px;
-  border: 1px solid #d9eae6;
+  border: 1px solid var(--line);
   border-radius: 22px;
-  color: #173b3a;
+  color: var(--ink);
   background: #fff;
   box-shadow: 0 10px 25px #1d605a10;
   text-decoration: none;
@@ -42,7 +72,7 @@ h1[tabindex="-1"]:focus {
   box-shadow: 0 16px 32px #1d605a1c;
 }
 .gm-pager small {
-  color: #f4765e;
+  color: var(--coral);
   font: 800 0.75rem "DM Sans", "Noto Sans TC", sans-serif;
   letter-spacing: 0.08em;
 }
@@ -50,7 +80,7 @@ h1[tabindex="-1"]:focus {
   font: 900 1.3rem/1.35 "Noto Sans TC", sans-serif;
 }
 .gm-pager span {
-  color: #087d71;
+  color: var(--teal);
   font: 700 0.85rem "DM Sans", sans-serif;
 }
 .gm-prev small::before {
@@ -76,7 +106,7 @@ h1[tabindex="-1"]:focus {
   border: 0;
   border-radius: 50%;
   color: #fff;
-  background: #087d71;
+  background: var(--teal);
   box-shadow: 0 10px 24px #07585340;
   font: 800 1.35rem/1 "DM Sans", sans-serif;
   cursor: pointer;
@@ -95,7 +125,7 @@ h1[tabindex="-1"]:focus {
   transform: none;
 }
 .gm-top:hover {
-  background: #075853;
+  background: var(--deep);
 }
 
 @media (max-width: 560px) {

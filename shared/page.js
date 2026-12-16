@@ -1,5 +1,7 @@
 // Shared behaviour for every guide page loaded inside the site shell.
 (() => {
+  // Page order for the previous/next links. Keep it in the same order as the
+  // menu buttons in ../index.html. Each entry: [folder, 中文名, English name].
   const PAGES = [
     ["Home", "首頁", "Home"],
     ["Daily_Shopping", "日常採買", "Daily Shopping"],

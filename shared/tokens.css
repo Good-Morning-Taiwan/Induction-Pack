@@ -1,0 +1,43 @@
+/*
+ * 早安臺灣 Good Morning Taiwan — design tokens
+ * ------------------------------------------------------------
+ * Every page loads this file first. Change a colour or font here and
+ * it updates across the whole site.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
+
+:root {
+  /* Text */
+  --ink: #173b3a; /* headings and body text */
+  --muted: #5f7977; /* English lines and secondary text */
+
+  /* Brand colours */
+  --teal: #087d71; /* main colour: links, labels */
+  --deep: #075853; /* dark teal: deep backgrounds, emphasis */
+  --aqua: #d9f3ed; /* light teal: soft backgrounds */
+  --coral: #f4765e; /* accent: small headings, highlights */
+  --yellow: #ffc857; /* tips and alert bands */
+
+  /* Category colours (cards, labels) */
+  --blue: #2e77b8;
+  --red: #d8473f;
+  --purple: #8a65ad;
+  --green: #3aa76d;
+
+  /* Backgrounds and lines */
+  --bg: #f9fcfb; /* page background */
+  --paper: #fffdf7; /* warm section background */
+  --cream: #fffaf0;
+  --sky: #dff5f0;
+  --line: #d9eae6; /* card borders and dividers */
+
+  /* Older names still used by some pages, mapped to the colours above */
+  --dark: var(--deep);
+  --jade: var(--teal);
+  --gold: var(--yellow);
+
+  /* Fonts */
+  --font-zh: "Noto Sans TC", "DM Sans", sans-serif;
+  --font-en: "DM Sans", "Noto Sans TC", sans-serif;
+}
