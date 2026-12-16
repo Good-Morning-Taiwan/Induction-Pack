@@ -256,11 +256,7 @@
   <body>
     <div class="shell">
       <header class="topbar">
-        <div class="brand">
-          <img class="brand-mark" src="logo.png" alt="早安 台灣 Logo" /><span
-            >早安 台灣<small>GOOD MORNING TAIWAN</small></span
-          >
-        </div>
+        <a class="brand" href="#Home" aria-label="Good Morning Taiwan home"><img class="brand-mark" src="logo.png" alt="Good Morning Taiwan logo" /><span>早安臺灣<small>GOOD MORNING TAIWAN</small></span></a>
         <button
           class="menu-toggle"
           type="button"
@@ -278,11 +274,12 @@
             </button>
           </div>
           <div class="nav-list">
+          <button class="nav-link" data-page="Home/index.html" data-title="Home / 首頁" aria-current="page">
+            Home <span class="nav-en">首頁</span>
+          </button>
           <button
             class="nav-link"
             data-page="Daily_Shopping/index.html"
-            data-title="日常採買 Daily Shopping"
-            aria-current="page"
           >
             日常採買 <span class="nav-en">Shopping</span></button
           ><button
@@ -335,8 +332,7 @@
         <iframe
           id="page-frame"
           class="page-frame"
-          src="Daily_Shopping/index.html"
-          title="日常採買 Daily Shopping"
+          src="Home/index.html" title="首頁 Home"
         ></iframe>
       </main>
     </div>

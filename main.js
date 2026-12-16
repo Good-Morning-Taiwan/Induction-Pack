@@ -3,6 +3,7 @@ const buttons = document.querySelectorAll("[data-page]");
 const menu = document.querySelector("#page-navigation");
 const menuToggle = document.querySelector(".menu-toggle");
 const menuClose = document.querySelector(".menu-close");
+const brand = document.querySelector(".brand");
 const mobileMenuQuery = window.matchMedia("(max-width: 1024px)");
 
 const setMenuState = (isOpen) => {
@@ -19,6 +20,11 @@ const setMenuState = (isOpen) => {
 
 menuToggle.addEventListener("click", () => setMenuState(true));
 menuClose.addEventListener("click", () => setMenuState(false));
+brand.addEventListener("click", (event) => {
+  event.preventDefault();
+  const home = findButton("Home");
+  if (home) showPage(home);
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
@@ -69,9 +75,7 @@ const restorePage = () => {
     findButton(decodeURIComponent(location.hash.slice(1))) ||
     findButton(savedKey);
 
-  if (button) {
-    showPage(button);
-  }
+  showPage(button || findButton("Home"));
 };
 
 buttons.forEach((button) =>
