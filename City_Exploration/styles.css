@@ -266,29 +266,42 @@ header > p:not(.kicker) {
   grid-template-columns: 1fr 1fr;
   gap: 22px;
 }
-.place-grid article {
+.temple-photo article {
   padding: 34px;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 22px;
-  border: 1px solid #f2ddcd;
+}
+.temple-photo {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
   border-radius: 28px;
   background: #fff;
-  box-shadow: 0 14px 35px #9b503812;
+  box-shadow: 0 16px 42px #173b3a1a;
 }
-.place-no {
-  width: 68px;
-  height: 68px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  color: #fff;
-  background: var(--red);
-  font-size: 1.75rem;
-  font-weight: 900;
+.temple-photo figure {
+  margin: 0;
+  position: relative;
 }
-.place-no.pink {
-  background: #e27782;
+.temple-photo figure img {
+  width: 100%;
+  height: clamp(300px, 35vw, 480px);
+  display: block;
+  object-fit: cover;
+}
+.temple-photo figure figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #fffffff0;
+  box-shadow: 0 4px 14px #173b3a21;
+}
+.temple-photo figure figcaption a{
+  color: var(--dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .label {
   margin: 0;
