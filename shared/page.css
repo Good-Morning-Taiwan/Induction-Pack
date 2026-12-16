@@ -1,0 +1,128 @@
+/* Shared styles for every guide page: focus, page-to-page links, back to top. */
+
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #f4765e;
+  outline-offset: 3px;
+}
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Previous / next page */
+.gm-pager {
+  padding: clamp(44px, 6vw, 72px) clamp(22px, 8vw, 120px);
+  background: #f9fcfb;
+  border-top: 1px solid #d9eae6;
+}
+.gm-pager > div {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.gm-pager a {
+  padding: 20px 24px;
+  display: grid;
+  gap: 2px;
+  border: 1px solid #d9eae6;
+  border-radius: 22px;
+  color: #173b3a;
+  background: #fff;
+  box-shadow: 0 10px 25px #1d605a10;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.gm-pager a:hover {
+  transform: translateY(-4px);
+  border-color: #a8d9cf;
+  box-shadow: 0 16px 32px #1d605a1c;
+}
+.gm-pager small {
+  color: #f4765e;
+  font: 800 0.75rem "DM Sans", "Noto Sans TC", sans-serif;
+  letter-spacing: 0.08em;
+}
+.gm-pager b {
+  font: 900 1.3rem/1.35 "Noto Sans TC", sans-serif;
+}
+.gm-pager span {
+  color: #087d71;
+  font: 700 0.85rem "DM Sans", sans-serif;
+}
+.gm-prev small::before {
+  content: "← ";
+}
+.gm-next {
+  text-align: right;
+}
+.gm-next small::after {
+  content: " →";
+}
+
+/* Back to top */
+.gm-top {
+  position: fixed;
+  right: clamp(14px, 3vw, 32px);
+  bottom: clamp(14px, 3vw, 32px);
+  z-index: 50;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #087d71;
+  box-shadow: 0 10px 24px #07585340;
+  font: 800 1.35rem/1 "DM Sans", sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0.2s,
+    background 0.2s;
+}
+.gm-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.gm-top:hover {
+  background: #075853;
+}
+
+@media (max-width: 560px) {
+  .gm-pager > div {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .gm-pager a {
+    padding: 16px 20px;
+  }
+  .gm-pager b {
+    font-size: 1.15rem;
+  }
+  .gm-top {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gm-pager a,
+  .gm-top {
+    transition: none;
+  }
+}
+@media print {
+  .gm-pager,
+  .gm-top {
+    display: none;
+  }
+}

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <link rel="icon" type="image/png" href="logo.png" />
-    <title>早安 台灣｜Good Morning Taiwan</title>
+    <title>早安臺灣｜Good Morning Taiwan</title>
     <style>
       * {
         box-sizing: border-box;
@@ -12,6 +12,7 @@
       html,
       body {
         height: 100vh;
+        height: 100dvh;
         margin: 0;
       }
       body {
@@ -42,7 +43,22 @@
         display: flex;
         align-items: center;
         gap: 11px;
+        border-radius: 12px;
+        color: inherit;
         font-weight: 900;
+        text-decoration: none;
+      }
+      :where(a, button):focus-visible {
+        outline: 3px solid #f4765e;
+        outline-offset: 3px;
+      }
+      .nav-link {
+        transition:
+          background 0.18s,
+          color 0.18s;
+      }
+      .nav-link:not([aria-current="page"]):hover {
+        background: #d3eee6;
       }
       .brand-mark {
         width: 44px;
@@ -94,8 +110,13 @@
         width: 100%;
         height: 100%;
         min-height: calc(100vh - 70px);
+        min-height: calc(100dvh - 70px);
         border: 0;
         display: block;
+        transition: opacity 0.2s ease;
+      }
+      .page-frame.is-loading {
+        opacity: 0.35;
       }
       @media (max-width: 1024px) {
         .topbar {
@@ -110,6 +131,7 @@
         }
         .page-frame {
           height: calc(100vh - 70px);
+          height: calc(100dvh - 70px);
         }
       }
 
@@ -247,7 +269,9 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        #page-navigation {
+        #page-navigation,
+        .page-frame,
+        .nav-link {
           transition: none;
         }
       }
@@ -274,12 +298,13 @@
             </button>
           </div>
           <div class="nav-list">
-          <button class="nav-link" data-page="Home/index.html" data-title="Home / 首頁" aria-current="page">
-            Home <span class="nav-en">首頁</span>
+          <button class="nav-link" data-page="Home/index.html" data-title="首頁 Home" aria-current="page">
+            首頁 <span class="nav-en">Home</span>
           </button>
           <button
             class="nav-link"
             data-page="Daily_Shopping/index.html"
+            data-title="日常採買 Daily Shopping"
           >
             日常採買 <span class="nav-en">Shopping</span></button
           ><button
@@ -332,7 +357,8 @@
         <iframe
           id="page-frame"
           class="page-frame"
-          src="Home/index.html" title="首頁 Home"
+          src="Home/index.html"
+          title="首頁 Home"
         ></iframe>
       </main>
     </div>

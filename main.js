@@ -23,7 +23,7 @@ menuClose.addEventListener("click", () => setMenuState(false));
 brand.addEventListener("click", (event) => {
   event.preventDefault();
   const home = findButton("Home");
-  if (home) showPage(home);
+  if (home) showPage(home, { push: true });
 });
 
 document.addEventListener("keydown", (event) => {
@@ -46,17 +46,29 @@ const pageKey = (button) => button.dataset.page.split("/")[0];
 const findButton = (key) =>
   Array.from(buttons).find((button) => pageKey(button) === key);
 
-const showPage = (button) => {
+const SITE_TITLE = "早安臺灣｜Good Morning Taiwan";
+
+frame.addEventListener("load", () => frame.classList.remove("is-loading"));
+
+// push: add a history entry so the browser's Back button returns here.
+const showPage = (button, { push = false } = {}) => {
   buttons.forEach((item) => item.removeAttribute("aria-current"));
   button.setAttribute("aria-current", "page");
   frame.title = button.dataset.title;
+  document.title =
+    pageKey(button) === "Home" ? SITE_TITLE : `${button.dataset.title}｜${SITE_TITLE}`;
 
   if (frame.getAttribute("src") !== button.dataset.page) {
+    frame.classList.add("is-loading");
     frame.src = button.dataset.page;
   }
 
   const key = pageKey(button);
-  history.replaceState(null, "", `#${key}`);
+  if (push && location.hash !== `#${key}`) {
+    history.pushState(null, "", `#${key}`);
+  } else {
+    history.replaceState(null, "", `#${key}`);
+  }
   try {
     localStorage.setItem(STORAGE_KEY, key);
   } catch {
@@ -80,7 +92,7 @@ const restorePage = () => {
 
 buttons.forEach((button) =>
   button.addEventListener("click", () => {
-    showPage(button);
+    showPage(button, { push: true });
 
     if (mobileMenuQuery.matches) {
       setMenuState(false);
@@ -89,6 +101,16 @@ buttons.forEach((button) =>
 );
 
 window.addEventListener("hashchange", restorePage);
+window.addEventListener("popstate", restorePage);
+
+// Guide pages ask to switch pages (see shared/page.js).
+window.addEventListener("message", (event) => {
+  if (event.source !== frame.contentWindow) return;
+  const { type, page } = event.data || {};
+  if (type !== "induction-pack:navigate") return;
+  const button = findButton(page);
+  if (button) showPage(button, { push: true });
+});
 restorePage();
 
 menu.setAttribute("aria-hidden", String(mobileMenuQuery.matches));
