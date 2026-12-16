@@ -6,6 +6,9 @@
     <title>早安臺灣｜Good Morning Taiwan</title>
     <meta name="description" content="給來臺留學與交換學生的雙語生活指南。" />
     <link rel="stylesheet" href="../shared/tokens.css" />
+    <!-- Handwriting-style font for the postcard; only the characters it uses
+         are downloaded. Add any new postcard characters to text= below. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&amp;text=%E2%80%94%E3%80%82%E4%BB%8A%E4%BD%A0%E4%BE%86%E5%A4%A9%E5%A7%8B%E5%AE%89%E5%BE%9E%E6%96%B0%E6%97%A9%E6%B4%BB%E7%81%A3%E7%94%9F%E7%9A%84%E8%87%BA%E9%96%8B%EF%BC%8C&amp;display=swap" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="../shared/page.css" />
   </head>
@@ -29,11 +32,18 @@
             Start Exploring <span>開始探索</span> ↓
           </a>
         </div>
-        <div class="hero-note" aria-hidden="true">
-          <span>☀</span>
-          <strong>你的臺灣生活，<br />從今天開始。</strong>
-          <small>Your Taiwan story starts today.</small>
-        </div>
+        <!-- Postcard from Taiwan to a newly arrived student -->
+        <aside class="hero-note postcard">
+          <div class="pc-stamp" aria-hidden="true">
+            <svg class="gm-icon"><use href="#i-sunrise"></use></svg>
+            <small>TAIWAN</small>
+          </div>
+          <div class="pc-postmark" aria-hidden="true">TAIPEI<b>DAY 1</b></div>
+          <p class="pc-message">你的臺灣生活，<br />從今天開始。</p>
+          <p class="pc-en">Your Taiwan story starts today.</p>
+          <p class="pc-to"><span>To</span>新來的你</p>
+          <p class="pc-sign">— 早安臺灣</p>
+        </aside>
       </section>
 
       <!-- Topic cards: each links to a page through the site shell -->
@@ -48,56 +58,56 @@
         </div>
         <div class="guide-grid">
           <a class="guide-card teal" href="../index.html#Daily_Shopping" target="_top">
-            <span class="icon" aria-hidden="true">買</span>
+            <span class="icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-cart"></use></svg></span>
             <h3>日常採買 <small>Daily Shopping</small></h3>
             <p>便利商店、超市與實用購物對話。</p>
             <p class="en">Stores, supermarkets and checkout phrases.</p>
             <b>Explore →</b>
           </a>
           <a class="guide-card coral" href="../index.html#City_Exploration" target="_top">
-            <span class="icon" aria-hidden="true">遊</span>
+            <span class="icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-lantern"></use></svg></span>
             <h3>城市探索 <small>Explore Taiwan</small></h3>
             <p>從夜市、廟宇到城市生活的觀察。</p>
             <p class="en">Night markets, temples and local discoveries.</p>
             <b>Explore →</b>
           </a>
           <a class="guide-card blue" href="../index.html#Public_Transport" target="_top">
-            <span class="icon" aria-hidden="true">行</span>
+            <span class="icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-metro"></use></svg></span>
             <h3>公共運輸 <small>Public Transport</small></h3>
             <p>學會搭乘捷運、公車與使用交通卡。</p>
             <p class="en">Ride the MRT, buses and transit cards with ease.</p>
             <b>Explore →</b>
           </a>
           <a class="guide-card red" href="../index.html#Laws_Regulations" target="_top">
-            <span class="icon" aria-hidden="true">法</span>
+            <span class="icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-scale"></use></svg></span>
             <h3>生活法規 <small>Laws &amp; Rules</small></h3>
             <p>認識交通、垃圾分類與居留規定。</p>
             <p class="en">Know the everyday rules that keep you safe.</p>
             <b>Explore →</b>
           </a>
           <a class="guide-card purple" href="../index.html#Arrival_Admin" target="_top">
-            <span class="icon" aria-hidden="true">證</span>
+            <span class="icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-passport"></use></svg></span>
             <h3>入學手續 <small>Arrival &amp; Paperwork</small></h3>
             <p>簽證、居留證、健保與重要期限。</p>
             <p class="en">Visas, residence permits and key deadlines.</p>
             <b>Explore →</b>
           </a>
           <a class="guide-card green" href="../index.html#Campus_Resources" target="_top">
-            <span class="icon" aria-hidden="true">校</span>
+            <span class="icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-cap"></use></svg></span>
             <h3>校園資源 <small>Campus Resources</small></h3>
             <p>找到校內單位、醫療與語言學習資源。</p>
             <p class="en">Campus contacts, healthcare and Mandarin learning.</p>
             <b>Explore →</b>
           </a>
           <a class="guide-card yellow" href="../index.html#Living_Guide" target="_top">
-            <span class="icon" aria-hidden="true">家</span>
+            <span class="icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-home"></use></svg></span>
             <h3>在臺生活 <small>Living in Taiwan</small></h3>
             <p>手機、住宿、天氣與文化適應指南。</p>
             <p class="en">Housing, weather, connectivity and culture shock.</p>
             <b>Explore →</b>
           </a>
           <a class="guide-card deep" href="../index.html#Career_Path" target="_top">
-            <span class="icon" aria-hidden="true">職</span>
+            <span class="icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span>
             <h3>畢業職涯 <small>After Graduation</small></h3>
             <p>規劃畢業離境、求職與留臺發展。</p>
             <p class="en">Plan your next chapter after graduation.</p>
@@ -116,7 +126,7 @@
         <div class="timeline">
           <a class="stage" href="../index.html#Arrival_Admin" target="_top">
             <span class="stage-number">01</span>
-            <span class="stage-icon" aria-hidden="true">抵</span>
+            <span class="stage-icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-compass"></use></svg></span>
             <h3>初來乍到 <small>Getting Started</small></h3>
             <p>準備入學、完成行政手續，認識你的新校園。</p>
             <p class="en">Get your paperwork ready and find your way around campus.</p>
@@ -124,7 +134,7 @@
           </a>
           <a class="stage" href="../index.html#Living_Guide" target="_top">
             <span class="stage-number">02</span>
-            <span class="stage-icon" aria-hidden="true">住</span>
+            <span class="stage-icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-sprout"></use></svg></span>
             <h3>適應生活 <small>Settling In</small></h3>
             <p>從日常採買、交通到生活法規，建立自己的節奏。</p>
             <p class="en">
@@ -134,7 +144,7 @@
           </a>
           <a class="stage" href="../index.html#City_Exploration" target="_top">
             <span class="stage-number">03</span>
-            <span class="stage-icon" aria-hidden="true">探</span>
+            <span class="stage-icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-map"></use></svg></span>
             <h3>探索臺灣 <small>Discover Taiwan</small></h3>
             <p>走出校園，從城市與文化中發現臺灣。</p>
             <p class="en">
@@ -145,7 +155,7 @@
           </a>
           <a class="stage" href="../index.html#Career_Path" target="_top">
             <span class="stage-number">04</span>
-            <span class="stage-icon" aria-hidden="true">航</span>
+            <span class="stage-icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-sunrise"></use></svg></span>
             <h3>邁向未來 <small>Your Next Chapter</small></h3>
             <p>整理畢業規劃，思考你的下一段旅程。</p>
             <p class="en">Plan ahead for graduation, work and what comes next.</p>
@@ -189,7 +199,7 @@
 
       <!-- About -->
       <section class="about section" id="about">
-        <div class="about-mark" aria-hidden="true">☀</div>
+        <div class="about-mark"><svg class="gm-icon" aria-hidden="true"><use href="#i-sun"></use></svg></div>
         <div>
           <p class="eyebrow">ABOUT GOOD MORNING TAIWAN</p>
           <h2>
@@ -217,6 +227,7 @@
         <small class="photo-credit">首頁照片來源：<a href="https://www.overseas.edu.tw/" target="_blank" rel="noopener noreferrer">海外聯合招生委員會</a></small>
       </footer>
     </main>
+    <script src="../shared/icons.js"></script>
     <script src="../shared/page.js"></script>
   </body>
 </html>

@@ -21,6 +21,7 @@ shared/
   guide.css         Components shared by Arrival, Campus, Living and Career
   page.css          Typography polish, focus outline, prev/next links, back-to-top
   page.js           Prev/next links, back-to-top, links between pages
+  icons.js          Line icons (SVG) used in badges and cards across the pages
 
 Home/               首頁 Home
 Daily_Shopping/     日常採買
@@ -49,6 +50,11 @@ CSS in this order, so later files can override earlier ones:
 - **Link to another page from inside a page:** use
   `<a href="../index.html#Folder_Name" target="_top">`. `shared/page.js`
   turns it into an in-place page switch.
+- **Use or add an icon:** icons are drawn in `shared/icons.js`. A page that
+  uses them loads `../shared/icons.js` and writes
+  `<svg class="gm-icon" aria-hidden="true"><use href="#i-cart"></use></svg>`.
+  The icon takes the text colour, and its size from the `font-size` of the
+  element around it.
 - **Add a page:**
   1. Copy an existing page folder and rename it.
   2. Add a menu button for it in `index.html`.

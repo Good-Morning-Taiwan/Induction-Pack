@@ -29,6 +29,25 @@ a {
   background: #ffe1a3;
 }
 
+/* Line icons from shared/icons.js: size with width/height, colour with color */
+.gm-icon {
+  width: 1em;
+  height: 1em;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Icons inside the coloured badges used across the guide pages */
+:is(.card-head span, .sort-head span, .alert-icon, .rule-icon, .mini-icon, .fact b) > .gm-icon {
+  width: 56%;
+  height: 56%;
+  margin: auto;
+}
+
 /* Keyboard focus */
 :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
   outline: 3px solid var(--coral);

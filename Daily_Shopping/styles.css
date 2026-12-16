@@ -176,7 +176,7 @@ header > p:not(.kicker) {
   border-radius: 14px;
   color: #fff;
   background: var(--c);
-  font: 900 1.25rem/1 var(--font-zh);
+  font-size: 23px; /* icon size */
 }
 .cards h3 {
   margin: 12px 0;
