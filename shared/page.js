@@ -12,6 +12,7 @@
     ["Campus_Resources", "校園資源", "Campus Resources"],
     ["Living_Guide", "在臺生活", "Living in Taiwan"],
     ["Career_Path", "畢業職涯", "After Graduation"],
+    ["Review", "心得", "Review"],
   ];
 
   // ".../Arrival_Admin/index.html" -> "Arrival_Admin"

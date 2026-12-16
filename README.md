@@ -32,6 +32,7 @@ Arrival_Admin/      入學手續
 Campus_Resources/   校園資源
 Living_Guide/       在臺生活
 Career_Path/        畢業職涯
+Review/             心得（組員心得與製作團隊）
 ```
 
 Every page folder has an `index.html` and a `styles.css`. Pages load their
