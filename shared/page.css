@@ -53,7 +53,8 @@ a {
   outline: 3px solid var(--coral);
   outline-offset: 3px;
 }
-h1[tabindex="-1"]:focus {
+/* Places a link jumps to, not controls: no outline needed */
+[tabindex="-1"]:focus {
   outline: none;
 }
 

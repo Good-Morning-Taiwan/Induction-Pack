@@ -34,6 +34,20 @@
     window.parent.postMessage({ type: "induction-pack:navigate", page: match[1] }, "*");
   });
 
+  // Links within a page ("#section") scroll without adding a history entry, so
+  // the browser's Back button always returns to the previously viewed page.
+  document.addEventListener("click", (event) => {
+    if (!embedded || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    const target = link && document.getElementById(link.getAttribute("href").slice(1));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView();
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  });
+
   const make = (html) => {
     const template = document.createElement("template");
     template.innerHTML = html.trim();
