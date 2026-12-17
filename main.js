@@ -1,5 +1,4 @@
 const stack = document.querySelector(".frame-stack");
-const frames = Array.from(document.querySelectorAll(".page-frame"));
 const buttons = document.querySelectorAll("[data-page]");
 const menu = document.querySelector("#page-navigation");
 const menuToggle = document.querySelector(".menu-toggle");
@@ -49,12 +48,17 @@ const findButton = (key) =>
 
 const SITE_TITLE = "早安臺灣｜Good Morning Taiwan";
 
-// Page switching: the next page loads in the hidden frame and only fades in
+// Page switching: the next page loads in a hidden frame and only fades in
 // over the current page once it has finished loading, so there is no blank
 // flash and the fade never runs while the page is still being built.
+//
+// Every page gets a new <iframe>. Do not change the src of an existing one:
+// the browser would add its own history entry for that, on top of ours, and
+// the Back button would then show the wrong page.
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let active = frames[0];
-let pending = null; // { frame, page, title } while the next page loads
+let active = null; // the frame on screen
+let previous = null; // the page before it, kept so going back is instant
+let pending = null; // the frame still loading, if any
 let busyTimer;
 
 const setBusy = (isBusy) => {
@@ -69,6 +73,8 @@ const setBusy = (isBusy) => {
 
 const activate = (frame, title) => {
   const old = active;
+  if (previous && previous !== frame) previous.remove();
+  previous = old;
   const hadFocus = document.activeElement === old;
   active = frame;
 
@@ -100,47 +106,53 @@ const activate = (frame, title) => {
   setTimeout(finish, 600);
 };
 
-const loadPage = (page, title) => {
-  if (!active.getAttribute("src")) {
-    // First page of the visit: load it directly, nothing to fade from.
-    active.src = page;
-    active.title = title;
-    return;
-  }
-  if (active.getAttribute("src") === page) {
-    // Back on the page already shown: drop any page still loading.
-    pending = null;
-    setBusy(false);
-    active.title = title;
-    return;
-  }
-  if (pending && pending.page === page) return;
+const isShowing = (frame, page) => frame !== null && frame.getAttribute("src") === page;
 
-  const next = frames.find((item) => item !== active);
-  if (next.getAttribute("src") === page && next.dataset.loaded === "true") {
-    // The previous page is still loaded in the hidden frame: show it at once.
-    pending = null;
-    setBusy(false);
-    activate(next, title);
-    return;
-  }
-  pending = { frame: next, page, title };
-  next.dataset.loaded = "false";
-  setBusy(true);
-  next.src = page;
+const createFrame = (page) => {
+  const frame = document.createElement("iframe");
+  frame.className = "page-frame";
+  frame.src = page;
+  return frame;
 };
 
-frames.forEach((item) =>
-  item.addEventListener("load", () => {
-    item.dataset.loaded = "true";
-    if (pending && pending.frame === item && item.getAttribute("src") === pending.page) {
-      const { title } = pending;
-      pending = null;
-      setBusy(false);
-      activate(item, title);
-    }
-  }),
-);
+const cancelPending = () => {
+  if (pending) pending.remove();
+  pending = null;
+  setBusy(false);
+};
+
+const loadPage = (page, title) => {
+  if (isShowing(pending, page)) return;
+  cancelPending();
+
+  if (isShowing(active, page)) return;
+  if (isShowing(previous, page)) {
+    activate(previous, title);
+    return;
+  }
+
+  const frame = createFrame(page);
+  if (!active) {
+    // First page of the visit: show it directly, nothing to fade from.
+    active = frame;
+    frame.title = title;
+    frame.classList.add("is-active");
+    stack.append(frame);
+    return;
+  }
+
+  pending = frame;
+  frame.setAttribute("aria-hidden", "true");
+  frame.setAttribute("tabindex", "-1");
+  frame.addEventListener("load", () => {
+    if (pending !== frame) return;
+    pending = null;
+    setBusy(false);
+    activate(frame, title);
+  });
+  setBusy(true);
+  stack.append(frame);
+};
 
 // push: add a history entry so the browser's Back button returns here.
 const showPage = (button, { push = false } = {}) => {
@@ -193,7 +205,7 @@ window.addEventListener("popstate", restorePage);
 
 // Guide pages ask to switch pages (see shared/page.js).
 window.addEventListener("message", (event) => {
-  if (event.source !== active.contentWindow) return;
+  if (!active || event.source !== active.contentWindow) return;
   const { type, page } = event.data || {};
   if (type !== "induction-pack:navigate") return;
   const button = findButton(page);

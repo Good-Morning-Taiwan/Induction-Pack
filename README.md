@@ -6,9 +6,9 @@ JavaScript with no build step. Open `index.html` in a browser to view it.
 
 ## How the site is put together
 
-`index.html` is the **shell**: the top bar, the page menu and two stacked
-`<iframe>`s. Each topic is its own page in its own folder, loaded into
-those frames.
+`index.html` is the **shell**: the top bar, the page menu and the area where
+pages appear. Each topic is its own page in its own folder. `main.js` opens
+each one in a new `<iframe>`; reusing an old one breaks the Back button.
 
 ```
 index.html          Shell: top bar, menu, page frames

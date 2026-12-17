@@ -115,8 +115,8 @@ nav,
     font-size: 0.82rem;
   }
 }
-/* Two stacked frames: the next page loads hidden, then fades in over
-   the current one (see main.js). */
+/* Stacked frames, added by main.js: the next page loads hidden, then
+   fades in over the current one. */
 .frame-stack {
   position: relative;
   height: calc(100vh - 70px);
