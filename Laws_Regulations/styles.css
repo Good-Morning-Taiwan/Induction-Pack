@@ -26,6 +26,9 @@ body {
 .teal-bg {
   background: var(--teal);
 }
+.green-bg {
+  background: var(--green);
+}
 .coral-bg {
   background: var(--coral);
 }
