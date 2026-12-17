@@ -57,6 +57,62 @@ h1[tabindex="-1"]:focus {
   outline: none;
 }
 
+/* Footer: the same on every page */
+footer {
+  padding: 48px 22px;
+  text-align: center;
+  color: var(--deep);
+  background: var(--footer);
+  font-weight: 800;
+}
+footer p {
+  margin: 3px;
+}
+footer .en {
+  color: var(--muted);
+  font-family: var(--font-en);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+footer .note,
+footer .updated {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+footer .note span {
+  display: block;
+  font-family: var(--font-en);
+}
+footer .note a {
+  color: inherit;
+}
+footer .updated span {
+  font-family: var(--font-en);
+}
+
+/* In-page quick links: English name after the Chinese one */
+:is(.jump, .quick) a span[lang="en"] {
+  margin-left: 3px;
+  font-family: var(--font-en);
+  font-size: 0.8em;
+  font-weight: 700;
+  opacity: 0.72;
+}
+
+/* Mobile: hide the decorative hero drawing so the content starts sooner */
+@media (max-width: 560px) {
+  .hero:has(> .scene, > .hero-scene, > .art) {
+    min-height: 0;
+  }
+  .hero > .scene,
+  .hero > .hero-scene,
+  .hero > .art {
+    display: none;
+  }
+}
+
 /* Previous / next page */
 .gm-pager {
   padding: clamp(44px, 6vw, 72px) clamp(22px, 8vw, 120px);

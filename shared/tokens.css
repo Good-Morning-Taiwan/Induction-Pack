@@ -31,6 +31,14 @@
   --cream: #fffaf0;
   --sky: #dff5f0;
   --line: #d9eae6; /* card borders and dividers */
+  --line-warm: #eee5c9; /* card borders on warm (paper) sections */
+  --line-chip: #9bd3c9; /* outline of pill links and chips */
+  --mint: #edf8f5; /* alternate section background */
+  --footer: #d5f0e9; /* footer background */
+
+  /* Text on coloured backgrounds */
+  --on-yellow: #674a0d; /* dark brown text on yellow badges */
+  --on-deep: #aee5dc; /* light teal text on dark teal */
 
   /* Older names still used by some pages, mapped to the colours above */
   --dark: var(--deep);

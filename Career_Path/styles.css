@@ -43,7 +43,7 @@
 }
 .fact-grid.gold .fact {
   border: 1px solid #f0dca2;
-  background: #fffaf0;
+  background: var(--cream);
 }
 .fact-grid.gold .fact b {
   width: 52px;
@@ -51,7 +51,7 @@
   display: grid;
   place-items: center;
   border-radius: 15px;
-  color: #674a0d;
+  color: var(--on-yellow);
   background: var(--yellow);
   font: 900 1.4rem "Noto Sans TC", sans-serif;
 }
@@ -146,7 +146,7 @@
   bottom: 16%;
   width: 240px;
   height: 150px;
-  color: #674a0d;
+  color: var(--on-yellow);
   background: linear-gradient(135deg, #ffd978, #f2b632);
   transform: rotate(6deg);
 }

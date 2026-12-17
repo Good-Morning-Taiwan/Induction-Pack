@@ -95,6 +95,15 @@
     paw: '<circle cx="7" cy="9" r="1.8"/><circle cx="10.5" cy="5.5" r="1.8"/><circle cx="14.5" cy="5.5" r="1.8"/><circle cx="18" cy="9" r="1.8"/><path d="M12.5 11c-2.5 0-5.5 4-5.5 6.5 0 1.8 1.5 3 3 3 1 0 1.7-.5 2.5-.5s1.5.5 2.5.5c1.5 0 3-1.2 3-3 0-2.5-3-6.5-5.5-6.5z"/>',
     leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1C9.5 14.4 12 13 13 12"/>',
     "tap-card": '<rect x="2" y="10" width="13" height="10" rx="2"/><path d="M2 14h13"/><path d="M17.5 8.5a4 4 0 0 1 0 5.5M20 6a7.5 7.5 0 0 1 0 10.5"/>',
+
+    // Safety, travel and checklists
+    typhoon: '<circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C12 5 15 3 19 3c-2 1-3 3-3 5"/><path d="M12 14.5c0 4.5-3 6.5-7 6.5 2-1 3-3 3-5"/><path d="M9.5 12C5 12 3 9 3 5c1 2 3 3 5 3"/><path d="M14.5 12c4.5 0 6.5 3 6.5 7-1-2-3-3-5-3"/>',
+    quake: '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="m11 9-1.5 3 2.5 2-1.5 3"/>',
+    bus: '<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M8 3v8M16 3v8"/><path d="M7.5 14.5h.01M16.5 14.5h.01"/><path d="M7 18v3M17 18v3"/>',
+    train: '<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><path d="M8.5 13h.01M15.5 13h.01"/><path d="M7 21l2-5M17 21l-2-5"/><path d="M8 19h8"/>',
+    taxi: '<path d="M9 3h6l1 3"/><path d="M5 11l2-5h10l2 5"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M6 17v2M18 17v2"/><path d="M7 14h.01M17 14h.01"/>',
+    mountain: '<path d="m2 20 7-12 4 6 3-4 6 10z"/><path d="m7.5 10.5 1.5 1 1.5-1"/>',
+    calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/>',
   };
 
   const NS = "http://www.w3.org/2000/svg";

@@ -103,3 +103,38 @@
     top: 4%;
   }
 }
+
+/* Arrival checklist */
+.checklist {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card .checklist li {
+  position: relative;
+  margin: 0;
+  padding: 12px 0 12px 32px;
+  border-top: 1px dashed var(--line);
+}
+.card .checklist li:first-child {
+  border-top: 0;
+}
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--c);
+  border-radius: 6px;
+}
+.checklist .go {
+  margin-left: 6px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.checklist .en {
+  display: block;
+  font-size: 0.86rem;
+}

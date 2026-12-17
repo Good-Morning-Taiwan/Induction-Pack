@@ -47,7 +47,12 @@ CSS in this order, so later files can override earlier ones:
 
 - **Change a colour or font across the site:** edit `shared/tokens.css`.
 - **Edit a page's text:** edit that folder's `index.html`. Every section
-  has the Chinese text first, then the English in a `<p class="en">`.
+  has the Chinese text first, then the English in a
+  `<p class="en" lang="en">`.
+- **After changing a page's content:** update the date in its footer line
+  `<p class="updated">最後更新 <span lang="en">Last updated</span>：…</p>`.
+  The footer styles live in `shared/page.css`, so pages do not style their
+  own footer.
 - **Link to another page from inside a page:** use
   `<a href="../index.html#Folder_Name" target="_top">`. `shared/page.js`
   turns it into an in-place page switch.
@@ -69,3 +74,18 @@ CSS in this order, so later files can override earlier ones:
   平台, 櫃台 and 服務台 keep 台.
 - Text that comes from the UTaipei Office of International Affairs is
   credited at the bottom of the page it appears on.
+- **Languages:** mark every English element with `lang="en"` (including
+  `.en`, `.nav-en` and English `<small>` labels). Chinese inside an English
+  sentence goes in `<span lang="zh-Hant">`. Styles key on the `.en` class,
+  not on `lang`, so adding `lang` does not change how text looks.
+- **Colours:** use the variables in `shared/tokens.css` instead of hex
+  values. If a new colour is needed in more than one place, add it there
+  with a comment.
+- **Photos:** prefer Wikimedia Commons (CC licences), official or
+  public-institution images, or the team's own photos. Do not use free-stock
+  sites whose licences can change. Credit every photo next to it with the
+  author, source and licence, and link to the source page (for Commons, the
+  `File:` page). Resize photos to at most 1400 px wide (JPEG, quality ~80)
+  before adding them.
+- **Links:** use the real address, not a short link such as reurl.cc, so
+  readers can see where a link goes and it keeps working.

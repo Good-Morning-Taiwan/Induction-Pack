@@ -12,8 +12,7 @@ body {
   font-family: var(--font-zh);
   line-height: 1.72;
 }
-.en,
-[lang="en"] {
+.en {
   color: var(--muted);
   font-family: var(--font-en);
 }
@@ -149,8 +148,14 @@ h2 small {
 }
 .team-grid h3 {
   margin: 0 0 6px;
-  color: #aee5dc;
+  color: var(--on-deep);
   font-size: 0.95rem;
+}
+.team-grid h3 small {
+  display: block;
+  color: var(--footer);
+  opacity: 0.8;
+  font: 700 0.72rem "DM Sans", sans-serif;
 }
 .team-grid p {
   margin: 0;
@@ -161,20 +166,6 @@ h2 small {
   background: #ffc85724;
 }
 
-footer {
-  padding: 48px 22px;
-  text-align: center;
-  color: var(--deep);
-  background: #d5f0e9;
-  font-weight: 800;
-}
-footer p {
-  margin: 3px;
-}
-footer .en {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
 
 @media (max-width: 1060px) {
   .review-grid {

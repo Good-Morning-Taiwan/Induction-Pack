@@ -21,7 +21,7 @@
   border-color: #f3dc9a;
 }
 .alert-band.tip .alert-icon {
-  color: #674a0d;
+  color: var(--on-yellow);
   background: var(--yellow);
 }
 .alert-band.tip h3 small {
@@ -103,7 +103,7 @@
   grid-template-columns: 82px 1fr;
   gap: 18px;
   align-items: center;
-  border: 1px solid #eee5c9;
+  border: 1px solid var(--line-warm);
   border-radius: 22px;
   background: #fff;
 }
@@ -132,8 +132,41 @@
 .law-list.tips {
   margin-top: 22px;
 }
+.alert-band.tip + .link-group {
+  margin-top: 22px;
+}
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.app-grid article {
+  padding: 22px 24px;
+  border: 1px solid var(--line-warm);
+  border-radius: 22px;
+  background: #fff;
+}
+.app-grid h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+.app-grid p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+.app-grid .en {
+  font-size: 0.86rem;
+}
+.festival-grid .en {
+  margin-top: 4px;
+  font-size: 0.86rem;
+}
+.steps.stages .en {
+  font-size: 0.86rem;
+}
 @media (max-width: 1100px) {
   .season-grid,
+  .app-grid,
   .steps.three {
     grid-template-columns: 1fr 1fr;
   }
@@ -141,6 +174,7 @@
 @media (max-width: 760px) {
   .season-grid,
   .festival-grid,
+  .app-grid,
   .steps.three {
     grid-template-columns: 1fr;
   }
