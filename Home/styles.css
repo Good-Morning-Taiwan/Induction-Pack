@@ -557,6 +557,13 @@ footer .photo-credit a {
   .contact-grid {
     grid-template-columns: 1fr;
   }
+  .dm-download {
+    grid-template-columns: auto 1fr;
+  }
+  .dm-download a {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
   .guide-card,
   .stage {
     min-height: 0;
@@ -587,4 +594,67 @@ footer .photo-credit a {
   .button {
     transition: none;
   }
+}
+
+/* PDF brochure download */
+.dm-section {
+  background: #fffdf7;
+}
+.dm-section .dm-download {
+  margin-top: 0;
+}
+
+.dm-download {
+  margin-top: 24px;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid #ffffff35;
+  border-radius: 18px;
+  background: #075853;
+}
+.dm-download-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #674a0d;
+  background: #ffd36b;
+  font: 900 .9rem "DM Sans", sans-serif;
+  letter-spacing: .05em;
+}
+.dm-download h3 {
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: 1.08rem;
+}
+.dm-download h3 small {
+  display: block;
+  color: #bfe7df;
+  font: 700 .72rem "DM Sans", sans-serif;
+}
+.dm-download p {
+  margin: 3px 0;
+  color: #e6f7f3;
+  font-size: .9rem;
+}
+.dm-download .en {
+  color: #bfe7df;
+}
+.dm-download a {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: var(--deep);
+  background: #ffd36b;
+  text-decoration: none;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.dm-download a:hover,
+.dm-download a:focus-visible {
+  background: #fff;
 }
