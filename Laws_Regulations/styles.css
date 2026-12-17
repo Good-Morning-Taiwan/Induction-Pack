@@ -11,12 +11,11 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: #f9fcfb;
+  background: var(--bg);
   font-family: "Noto Sans TC", "DM Sans", sans-serif;
   line-height: 1.72;
 }
-.en,
-[lang="en"] {
+.en {
   color: var(--muted);
   font-family: "DM Sans", sans-serif;
 }
@@ -89,7 +88,7 @@ body {
 }
 .jump a {
   padding: 9px 16px;
-  border: 1px solid #9bd3c9;
+  border: 1px solid var(--line-chip);
   border-radius: 999px;
   color: var(--deep);
   background: #ffffffc7;
@@ -263,7 +262,7 @@ header > p:not(.kicker) {
   color: #fff;
 }
 .rules h2 small {
-  color: #aee5dc;
+  color: var(--on-deep);
 }
 .rules header > .en,
 .rules .source-note {
@@ -516,7 +515,7 @@ header > p:not(.kicker) {
 
 /* Garbage */
 .garbage {
-  background: #edf8f5;
+  background: var(--mint);
 }
 .sort-grid {
   display: grid;
@@ -568,10 +567,6 @@ header > p:not(.kicker) {
 }
 .sort-grid li {
   margin: 6px 0;
-}
-.sort-en {
-  margin: 22px 0 0;
-  max-width: 900px;
 }
 .week {
   margin-top: 30px;
@@ -652,7 +647,7 @@ aside .en {
   padding: 28px;
   border-radius: 25px;
   background: #fff;
-  border: 1px solid #eee5c9;
+  border: 1px solid var(--line-warm);
 }
 .mini-icon {
   width: 50px;
@@ -660,7 +655,7 @@ aside .en {
   display: grid;
   place-items: center;
   border-radius: 15px;
-  color: #674a0d;
+  color: var(--on-yellow);
   background: var(--yellow);
   font-size: 1.4rem;
   font-weight: 900;
@@ -707,7 +702,7 @@ aside .en {
 
 /* Help numbers */
 .help {
-  background: #edf8f5;
+  background: var(--mint);
 }
 .phone-grid {
   display: grid;
@@ -748,7 +743,13 @@ aside .en {
 .official-link p {
   margin: 4px;
 }
-.official-link a {
+.official-link p a {
+  color: var(--deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.official-link > a {
   display: inline-block;
   margin: 10px 0;
   padding: 10px 17px;
@@ -757,20 +758,6 @@ aside .en {
   background: var(--deep);
   text-decoration: none;
   font-weight: 900;
-}
-footer {
-  padding: 48px 22px;
-  text-align: center;
-  color: var(--deep);
-  background: #d5f0e9;
-  font-weight: 800;
-}
-footer p {
-  margin: 3px;
-}
-footer .en {
-  font-size: 0.9rem;
-  font-weight: 600;
 }
 
 @media (max-width: 1100px) {

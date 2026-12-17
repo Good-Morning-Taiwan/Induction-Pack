@@ -15,8 +15,7 @@ body {
   font-family: "Noto Sans TC", "DM Sans", sans-serif;
   line-height: 1.7;
 }
-.en,
-[lang="en"] {
+.en {
   font-family: "DM Sans", sans-serif;
   color: var(--muted);
 }
@@ -328,22 +327,21 @@ summary small {
 .tip-grid h3 {
   margin: 6px 0 12px;
 }
+.tip-grid h3 small {
+  display: block;
+  color: #bfe9e2;
+  font: 700 0.76rem "DM Sans", sans-serif;
+}
+aside strong span {
+  margin-left: 4px;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
 .tip-grid p {
   margin: 7px 0;
   color: #e1f4f1;
   font-size: 0.92rem;
-}
-footer {
-  padding: 45px 22px;
-  text-align: center;
-  color: var(--dark);
-  background: #d8f2ec;
-  font-weight: 700;
-}
-footer small {
-  display: block;
-  color: var(--muted);
-  font: 600 0.9rem "DM Sans";
 }
 @media (max-width: 1050px) {
   .cards,

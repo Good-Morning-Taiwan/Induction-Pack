@@ -11,12 +11,11 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: #f9fcfb;
+  background: var(--bg);
   font-family: "Noto Sans TC", "DM Sans", sans-serif;
   line-height: 1.75;
 }
-.en,
-[lang="en"] {
+.en {
   color: var(--muted);
   font-family: "DM Sans", sans-serif;
 }
@@ -404,6 +403,64 @@ aside .en {
 .district-grid dd {
   margin: 0;
 }
+.near {
+  background: var(--paper);
+}
+.near-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.near-grid article {
+  padding: 32px;
+  border: 1px solid var(--line-warm);
+  border-radius: 28px;
+  background: #fff;
+}
+.near-grid h3 {
+  margin: 3px 0 13px;
+  font-size: 1.45rem;
+}
+.near-grid h3 small {
+  display: block;
+  color: var(--muted);
+  font: 700 0.75rem "DM Sans";
+}
+.near-grid ul {
+  padding-left: 1.2rem;
+}
+.near-grid li {
+  margin: 7px 0;
+}
+.near-grid li b {
+  color: var(--deep);
+}
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.trip-grid .temple-photo figure img {
+  height: 210px;
+}
+.trip-grid .temple-body {
+  padding: 24px;
+}
+.trip-grid h3 {
+  margin: 3px 0 10px;
+  font-size: 1.3rem;
+}
+.trip-grid h3 small {
+  display: block;
+  color: var(--muted);
+  font: 700 0.75rem "DM Sans";
+}
+.trip-grid p {
+  margin: 8px 0;
+}
+.trip-grid .temple-photo figure figcaption a {
+  font-size: 0.7rem;
+}
 .map-section {
   background: linear-gradient(180deg, #e3f5f0, #cdece5);
 }
@@ -422,20 +479,6 @@ aside .en {
   border: 0;
   border-radius: 20px;
 }
-footer {
-  padding: 48px 22px;
-  text-align: center;
-  color: var(--deep);
-  background: #fff0c9;
-  font-weight: 800;
-}
-footer p {
-  margin: 3px;
-}
-footer .en {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
 @media (max-width: 1000px) {
   .market-layout {
     grid-template-columns: 1fr 1fr;
@@ -445,6 +488,9 @@ footer .en {
   }
   .place-grid {
     grid-template-columns: 1fr;
+  }
+  .trip-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 @media (max-width: 760px) {
@@ -457,12 +503,14 @@ footer .en {
     width: 100%;
     margin: auto;
   }
-  .district-grid {
+  .district-grid,
+  .near-grid {
     grid-template-columns: 1fr;
   }
 }
 @media (max-width: 580px) {
-  .market-layout {
+  .market-layout,
+  .trip-grid {
     grid-template-columns: 1fr;
   }
   .market-card.feature {
@@ -494,4 +542,7 @@ footer .en {
   html {
     scroll-behavior: auto;
   }
+}
+.market-card.feature h3 small {
+  color: var(--on-deep);
 }

@@ -11,12 +11,11 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: #f9fcfb;
+  background: var(--bg);
   font-family: "Noto Sans TC", "DM Sans", sans-serif;
   line-height: 1.72;
 }
-.en,
-[lang="en"] {
+.en {
   color: var(--muted);
   font-family: "DM Sans", sans-serif;
 }
@@ -66,7 +65,7 @@ body {
 }
 .jump a {
   padding: 9px 16px;
-  border: 1px solid #9bd3c9;
+  border: 1px solid var(--line-chip);
   border-radius: 999px;
   color: var(--deep);
   background: #ffffffc7;
@@ -189,7 +188,7 @@ header > p:not(.kicker) {
   color: #fff;
 }
 .rules h2 small {
-  color: #aee5dc;
+  color: var(--on-deep);
 }
 .rules header > .en,
 .rules .source-note {
@@ -357,7 +356,7 @@ header > p:not(.kicker) {
   padding: 30px;
   border-radius: 25px;
   background: var(--paper);
-  border: 1px solid #eee5c9;
+  border: 1px solid var(--line-warm);
 }
 .mini-icon {
   width: 50px;
@@ -365,7 +364,7 @@ header > p:not(.kicker) {
   display: grid;
   place-items: center;
   border-radius: 15px;
-  color: #674a0d;
+  color: var(--on-yellow);
   background: var(--yellow);
   font-size: 1.4rem;
   font-weight: 900;
@@ -373,12 +372,59 @@ header > p:not(.kicker) {
 .buy-reload h3 {
   margin: 13px 0;
 }
-.tpass { background: linear-gradient(145deg, #fff8e4, #fffdf7 52%, #e5f5f0); }
+.intercity {
+  background: var(--paper);
+}
+.intercity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.intercity-grid article {
+  padding: 26px;
+  border: 1px solid var(--line-warm);
+  border-radius: 25px;
+  background: #fff;
+}
+.intercity-grid h3 {
+  margin: 13px 0 8px;
+  font-size: 1.2rem;
+}
+.intercity-grid h3 small {
+  display: block;
+  color: var(--teal);
+  font: 700 0.76rem "DM Sans";
+}
+.intercity-grid p {
+  margin: 8px 0;
+}
+.intercity-grid > article > a {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+.intercity-grid > article > a::after {
+  content: " ↗";
+}
+@media (max-width: 1100px) {
+  .intercity-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .intercity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.tpass { background: linear-gradient(145deg, #fff8e4, var(--paper) 52%, #e5f5f0); }
 .tpass-summary { display: grid; grid-template-columns: minmax(220px, .58fr) 1.42fr; gap: 22px; align-items: stretch; }
 .tpass-price { min-height: 265px; padding: 34px; display: flex; flex-direction: column; justify-content: center; border-radius: 28px; color: #fff; background: linear-gradient(145deg, var(--deep), #168c7e); box-shadow: 0 14px 30px #07585325; }
 .tpass-price span { color: var(--yellow); font: 900 1.15rem "DM Sans"; }
 .tpass-price strong { font: 900 clamp(3.2rem, 7vw, 5.5rem)/1 "DM Sans"; letter-spacing: -.07em; }
-.tpass-price small { margin-top: 12px; color: #d5f0e9; font: 700 .95rem "DM Sans"; }
+.tpass-price small { margin-top: 12px; color: var(--footer); font: 700 .95rem "DM Sans"; }
 .tpass-summary > div:last-child, .tpass-grid article { padding: 30px; border: 1px solid #e8e2c9; border-radius: 26px; background: #fff; }
 .tpass h3 { margin: 0 0 13px; font-size: 1.4rem; }
 .tpass h3 small { display: block; color: var(--teal); font: 700 .76rem "DM Sans"; }
@@ -419,7 +465,7 @@ aside .en {
   width: 100%;
 }
 .ride {
-  background: #edf8f5;
+  background: var(--mint);
 }
 .ride-grid {
   display: grid;
@@ -535,7 +581,7 @@ aside .en {
   background: var(--coral);
 }
 .route-list article:nth-child(4) .route-title > span {
-  background: #8a65ad;
+  background: var(--purple);
 }
 .route-title h3 {
   margin: 0;
@@ -556,7 +602,13 @@ aside .en {
 .official-link p {
   margin: 4px;
 }
-.official-link a {
+.official-link p a {
+  color: var(--deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.official-link > a {
   display: inline-block;
   margin: 10px 0;
   padding: 10px 17px;
@@ -565,20 +617,6 @@ aside .en {
   background: var(--deep);
   text-decoration: none;
   font-weight: 900;
-}
-footer {
-  padding: 48px 22px;
-  text-align: center;
-  color: var(--deep);
-  background: #d5f0e9;
-  font-weight: 800;
-}
-footer p {
-  margin: 3px;
-}
-footer .en {
-  font-size: 0.9rem;
-  font-weight: 600;
 }
 @media (max-width: 1000px) {
   .rule-grid article {
