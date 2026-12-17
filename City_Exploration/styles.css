@@ -1,16 +1,7 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
-:root {
-  --ink: #183b3a;
-  --muted: #607b78;
-  --jade: #087d71;
-  --deep: #075853;
-  --coral: #f26f5b;
-  --red: #c9463d;
-  --gold: #f4bd4f;
-  --sky: #dff5f0;
-  --paper: #fffdf7;
-  --line: #dcebe7;
-}
+﻿/*
+ * Page styles. Colours and fonts come from shared/tokens.css.
+ */
+
 * {
   box-sizing: border-box;
 }
@@ -241,7 +232,17 @@ header > p:not(.kicker) {
   font: 800 0.74rem "DM Sans";
 }
 .market-card .icon {
-  font-size: 2.2rem;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: var(--coral);
+  font-size: 23px; /* icon size */
+}
+.market-card:last-child .icon {
+  background: var(--deep);
 }
 .market-card h3 {
   margin: 13px 0;
@@ -266,9 +267,7 @@ header > p:not(.kicker) {
   grid-template-columns: 1fr 1fr;
   gap: 22px;
 }
-.temple-photo article {
-  padding: 34px;
-}
+/* Temple cards: photo on top, text below */
 .temple-photo {
   min-width: 0;
   margin: 0;
@@ -290,18 +289,23 @@ header > p:not(.kicker) {
 .temple-photo figure figcaption {
   position: absolute;
   right: 12px;
+  max-width: calc(100% - 24px); /* long credits wrap instead of overflowing */
+  line-height: 1.45;
   bottom: 12px;
   padding: 7px 10px;
   border-radius: 10px;
   background: #fffffff0;
   box-shadow: 0 4px 14px #173b3a21;
 }
-.temple-photo figure figcaption a{
+.temple-photo figure figcaption a {
   color: var(--dark);
   font-size: 0.76rem;
   font-weight: 700;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+.temple-body {
+  padding: 34px;
 }
 .label {
   margin: 0;
@@ -464,8 +468,7 @@ footer .en {
   .market-card.feature {
     grid-column: auto;
   }
-  .place-grid article {
-    grid-template-columns: 1fr;
+  .temple-body {
     padding: 25px;
   }
   .district-grid article {

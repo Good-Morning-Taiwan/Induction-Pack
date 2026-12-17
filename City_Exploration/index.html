@@ -6,10 +6,12 @@
     <link rel="icon" type="image/png" href="../logo.png" />
     <meta
       name="description"
-      content="給來台留學生的台灣景點、夜市、廟宇與購物商圈雙語指南"
+      content="給來臺留學生的臺灣景點、夜市、廟宇與購物商圈雙語指南"
     />
     <title>城市探索｜Explore Taiwan</title>
+    <link rel="stylesheet" href="../shared/tokens.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../shared/page.css" />
   </head>
   <body>
     <main>
@@ -18,7 +20,7 @@
           <p class="eyebrow">WANDER · TASTE · DISCOVER</p>
           <h1>城市探索<br /><span>Explore Taiwan</span></h1>
           <p class="lead">
-            從香氣四溢的夜市、香火繚繞的廟宇，到新舊交融的購物街區，用散步認識台灣城市的日常。
+            從香氣四溢的夜市、香火繚繞的廟宇，到新舊交融的購物街區，用散步認識臺灣城市的日常。
           </p>
           <p class="en">
             Discover Taiwan’s cities through lively night markets, welcoming
@@ -42,7 +44,7 @@
           <p class="kicker">吃的不只是晚餐，是一整晚的熱鬧</p>
           <h2>什麼是夜市？<small>What is a night market?</small></h2>
           <p>
-            夜市是傍晚後出現的露天或街區型市集，由小吃攤、遊戲攤、服飾、生活用品與附近店家組成。它既是吃晚餐的地方，也是台灣人下班、放學後散步聊天的生活空間。
+            夜市是傍晚後出現的露天或街區型市集，由小吃攤、遊戲攤、服飾、生活用品與附近店家組成。它既是吃晚餐的地方，也是臺灣人下班、放學後散步聊天的生活空間。
           </p>
           <p class="en">
             A Taiwanese night market is an evening street market filled with
@@ -74,7 +76,7 @@
             </p>
           </div>
           <div class="market-card">
-            <span class="icon">🥟</span>
+            <span class="icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-bowl"></use></svg></span>
             <h3>可以期待什麼？<small>What to expect</small></h3>
             <p>
               常見蚵仔煎、滷味、鹽酥雞、地瓜球、胡椒餅與各式飲料；每座夜市都有自己的招牌。
@@ -86,10 +88,10 @@
             </p>
           </div>
           <div class="market-card">
-            <span class="icon">🌙</span>
+            <span class="icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-moon"></use></svg></span>
             <h3>熱門夜市<small>Popular picks</small></h3>
             <p>
-              台北可從寧夏夜市、饒河街夜市、士林夜市開始。營業日與時間可能變動，出發前請先確認。
+              臺北可從寧夏夜市、饒河街夜市、士林夜市開始。營業日與時間可能變動，出發前請先確認。
             </p>
             <p class="en">
               In Taipei, start with Ningxia, Raohe Street or Shilin. Opening
@@ -101,9 +103,9 @@
       <section id="temples" class="temples">
         <header>
           <p class="kicker">理解一座城市的信仰與人情</p>
-          <h2>台灣廟宇<small>Taiwanese Temples</small></h2>
+          <h2>臺灣廟宇<small>Taiwanese Temples</small></h2>
           <p>
-            台灣廟宇是宗教場所，也是社區文化中心。你可以欣賞建築、觀察祭祀文化；入內請放低音量，不踩門檻，拍照前留意現場標示。
+            臺灣廟宇是宗教場所，也是社區文化中心。你可以欣賞建築、觀察祭祀文化；入內請放低音量，不踩門檻，拍照前留意現場標示。
           </p>
           <p class="en">
             Temples are both religious spaces and community centers. Visitors
@@ -113,27 +115,28 @@
           </p>
         </header>
         <div class="place-grid">
-          <figure class="temple-photo">
+          <!-- Temple card: photo with credit, then the text -->
+          <article class="temple-photo">
             <figure>
               <img
-              src="images/Xingtian_Temple.jpg"
-              alt="行天宮照片"
-              loading="lazy"
+                src="images/Xingtian_Temple.jpg"
+                alt="行天宮正殿外觀"
+                loading="lazy"
               />
               <figcaption>
-                  <a
-                    href="https://zh.wikipedia.org/zh-tw/%E8%A1%8C%E5%A4%A9%E5%AE%AE#/media/File:Xingtian_Temple_07.23.jpg"
-                    target="_blank"
-                    rel="noopener"
-                    >照片來源：wikipedia</a
-                  >
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Xingtian_Temple_07.23.jpg"
+                  target="_blank"
+                  rel="noopener"
+                  >照片來源：Supanut Arunoprayote／Wikimedia Commons，CC BY 4.0</a
+                >
               </figcaption>
             </figure>
-            <article>
+            <div class="temple-body">
               <p class="label">忠義與安定 · ZHONGSHAN</p>
               <h3>行天宮 <small>Xingtian Temple</small></h3>
               <p>
-                主祀關聖帝君，是台北重要的民間信仰中心。廟方倡導簡樸祭祀，不設香爐與供桌；參拜時合掌致意即可。
+                主祀關聖帝君，是臺北重要的民間信仰中心。廟方倡導簡樸祭祀，不設香爐與供桌；參拜時合掌致意即可。
               </p>
               <p class="en">
                 Dedicated primarily to Guan Sheng Di Jun, Xingtian Temple is a
@@ -145,43 +148,41 @@
                 <li>捷運行天宮站附近</li>
                 <li>適合觀察：收驚文化、志工服務、現代都市信仰</li>
               </ul>
-            </article>
-          </figure>
-          <figure class="temple-photo">
+            </div>
+          </article>
+          <article class="temple-photo">
             <figure>
               <img
-              src="images/Xia-Hai_City_God_Temple.jpg"
-              alt="霞海城隍廟照片"
-              loading="lazy"
+                src="images/Xia-Hai_City_God_Temple.jpg"
+                alt="霞海城隍廟正面與供桌"
+                loading="lazy"
               />
               <figcaption>
-                  <a
-                    href="https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E9%9C%9E%E6%B5%B7%E5%9F%8E%E9%9A%8D%E5%BB%9F#/media/File:%E5%A4%A7%E7%A8%BB%E5%9F%95%E9%9C%9E%E6%B5%B7%E5%9F%8E%E9%9A%8D%E5%BB%9F%E6%AD%A3%E9%9D%A2%E7%85%A7.jpg"
-                    target="_blank"
-                    rel="noopener"
-                    >照片來源：wikipedia</a
-                  >
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%A8%BB%E5%9F%95%E9%9C%9E%E6%B5%B7%E5%9F%8E%E9%9A%8D%E5%BB%9F%E6%AD%A3%E9%9D%A2%E7%85%A7.jpg"
+                  target="_blank"
+                  rel="noopener"
+                  >照片來源：Outlookxp／Wikimedia Commons，CC BY-SA 4.0</a
+                >
               </figcaption>
             </figure>
-            <article>
-              <div>
-                <p class="label">姻緣與老城 · DADAOCHENG</p>
-                <h3>霞海城隍廟 <small>Taipei Xia-Hai City God Temple</small></h3>
-                <p>
-                  位於迪化街，以月下老人信仰聞名，也供奉城隍爺與眾多神祇。廟內空間不大、香火鼎盛，可依現場人員指引參拜。
-                </p>
-                <p class="en">
-                  Located on Dihua Street, this compact and lively temple is
-                  famous for the Matchmaker God, while also honoring the City God
-                  and other deities. Follow on-site guidance when worshipping.
-                </p>
-                <ul>
-                  <li>可與迪化街、大稻埕安排同日散步</li>
-                  <li>參拜月老重點是誠實介紹自己與理想對象</li>
-                </ul>
-              </div>
-            </article>
-          </figure>
+            <div class="temple-body">
+              <p class="label">姻緣與老城 · DADAOCHENG</p>
+              <h3>霞海城隍廟 <small>Taipei Xia-Hai City God Temple</small></h3>
+              <p>
+                位於迪化街，以月下老人信仰聞名，也供奉城隍爺與眾多神祇。廟內空間不大、香火鼎盛，可依現場人員指引參拜。
+              </p>
+              <p class="en">
+                Located on Dihua Street, this compact and lively temple is
+                famous for the Matchmaker God, while also honoring the City God
+                and other deities. Follow on-site guidance when worshipping.
+              </p>
+              <ul>
+                <li>可與迪化街、大稻埕安排同日散步</li>
+                <li>參拜月老重點是誠實介紹自己與理想對象</li>
+              </ul>
+            </div>
+          </article>
         </div>
         <aside>
           <strong>參拜小提醒 Temple etiquette</strong
@@ -198,7 +199,7 @@
           <p class="kicker">購物、吃飯、展覽與散步都在同一區</p>
           <h2>購物商圈的組成<small>How shopping districts work</small></h2>
           <p>
-            台灣的「商圈」不是只有一座百貨公司，而是由街道、商場、捷運站、餐飲、生活服務、文化空間與住宅共同形成的步行生活圈。不同巷弄常有不同氣氛，適合慢慢探索。
+            臺灣的「商圈」不是只有一座百貨公司，而是由街道、商場、捷運站、餐飲、生活服務、文化空間與住宅共同形成的步行生活圈。不同巷弄常有不同氣氛，適合慢慢探索。
           </p>
           <p class="en">
             A Taiwanese shopping district is not a single mall. It is a walkable
@@ -209,9 +210,9 @@
         <div class="district-grid">
           <article class="underground">
             <div class="badge">Y</div>
-            <h3>台北地下街<small>Taipei City Mall</small></h3>
+            <h3>臺北地下街<small>Taipei City Mall</small></h3>
             <p>
-              串聯台北車站周邊交通節點的地下商場，可分成服飾雜貨、電子商品、動漫模型、餐飲與服務區域。雨天、炎熱天氣都很適合逛。
+              串聯臺北車站周邊交通節點的地下商場，可分成服飾雜貨、電子商品、動漫模型、餐飲與服務區域。雨天、炎熱天氣都很適合逛。
             </p>
             <p class="en">
               An underground mall connecting transport hubs around Taipei Main
@@ -268,7 +269,7 @@
             width="640"
             height="480"
             loading="lazy"
-            title="台灣觀光景點、夜市、廟宇與購物商圈地圖"
+            title="臺灣觀光景點、夜市、廟宇與購物商圈地圖"
             referrerpolicy="no-referrer-when-downgrade"
           ></iframe>
         </div>
@@ -281,5 +282,7 @@
         way.
       </p>
     </footer>
+    <script src="../shared/icons.js"></script>
+    <script src="../shared/page.js"></script>
   </body>
 </html>

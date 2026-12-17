@@ -1,0 +1,177 @@
+/*
+ * Shared polish for every page (loaded last)
+ * ------------------------------------------------------------
+ * Typography details, keyboard focus, previous/next page links and the
+ * back-to-top button (the last two are added by shared/page.js).
+ */
+
+/* Typography */
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-emoji: text; /* draw ☀ ✈ ★ ♪ ♥ as text symbols, not emoji */
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance; /* avoid a lone character on the last line */
+}
+p,
+li {
+  text-wrap: pretty;
+}
+a {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+::selection {
+  color: var(--ink);
+  background: #ffe1a3;
+}
+
+/* Line icons from shared/icons.js: size with width/height, colour with color */
+.gm-icon {
+  width: 1em;
+  height: 1em;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Icons inside the coloured badges used across the guide pages */
+:is(.card-head span, .sort-head span, .alert-icon, .rule-icon, .mini-icon, .fact b) > .gm-icon {
+  width: 56%;
+  height: 56%;
+  margin: auto;
+}
+
+/* Keyboard focus */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Previous / next page */
+.gm-pager {
+  padding: clamp(44px, 6vw, 72px) clamp(22px, 8vw, 120px);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.gm-pager > div {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.gm-pager a {
+  padding: 20px 24px;
+  display: grid;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 10px 25px #1d605a10;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.gm-pager a:hover {
+  transform: translateY(-4px);
+  border-color: #a8d9cf;
+  box-shadow: 0 16px 32px #1d605a1c;
+}
+.gm-pager small {
+  color: var(--coral);
+  font: 800 0.75rem "DM Sans", "Noto Sans TC", sans-serif;
+  letter-spacing: 0.08em;
+}
+.gm-pager b {
+  font: 900 1.3rem/1.35 "Noto Sans TC", sans-serif;
+}
+.gm-pager span {
+  color: var(--teal);
+  font: 700 0.85rem "DM Sans", sans-serif;
+}
+.gm-prev small::before {
+  content: "← ";
+}
+.gm-next {
+  text-align: right;
+}
+.gm-next small::after {
+  content: " →";
+}
+
+/* Back to top */
+.gm-top {
+  position: fixed;
+  right: clamp(14px, 3vw, 32px);
+  bottom: clamp(14px, 3vw, 32px);
+  z-index: 50;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--teal);
+  box-shadow: 0 10px 24px #07585340;
+  font: 800 1.35rem/1 "DM Sans", sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0.2s,
+    background 0.2s;
+}
+.gm-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.gm-top:hover {
+  background: var(--deep);
+}
+
+@media (max-width: 560px) {
+  .gm-pager > div {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .gm-pager a {
+    padding: 16px 20px;
+  }
+  .gm-pager b {
+    font-size: 1.15rem;
+  }
+  .gm-top {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gm-pager a,
+  .gm-top {
+    transition: none;
+  }
+}
+@media print {
+  .gm-pager,
+  .gm-top {
+    display: none;
+  }
+}

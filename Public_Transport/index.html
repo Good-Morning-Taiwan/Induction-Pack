@@ -6,10 +6,12 @@
     <link rel="icon" type="image/png" href="../logo.png" />
     <meta
       name="description"
-      content="給來台留學生的公車、捷運、悠遊卡與一卡通雙語指南"
+      content="給來臺留學生的公車、捷運、悠遊卡與一卡通雙語指南"
     />
     <title>公共運輸｜Public Transport in Taiwan</title>
+    <link rel="stylesheet" href="../shared/tokens.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../shared/page.css" />
   </head>
   <body>
     <main>
@@ -39,14 +41,14 @@
         <header>
           <p class="kicker">先記住這兩件事</p>
           <h2>避開罰單與扣款問題<small>Two rules you must know</small></h2>
-          <p>第一次搭車前，先把這兩個台灣公共運輸習慣記起來。</p>
+          <p>第一次搭車前，先把這兩個臺灣公共運輸習慣記起來。</p>
           <p class="en">
             Remember these two rules before your first trip in Taiwan.
           </p>
         </header>
         <div class="rule-grid">
           <article class="tap-rule">
-            <div class="rule-icon">嗶</div>
+            <div class="rule-icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-tap-card"></use></svg></div>
             <div>
               <p class="label">TAP IN · TAP OUT</p>
               <h3>上下車、進出站都要刷卡</h3>
@@ -65,7 +67,7 @@
             </div>
           </article>
           <article class="food-rule">
-            <div class="rule-icon">禁</div>
+            <div class="rule-icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-no-food"></use></svg></div>
             <div>
               <p class="label">NO FOOD · NO DRINKS · NO WATER</p>
               <h3>捷運付費區內嚴禁飲食</h3>
@@ -93,7 +95,7 @@
           <p class="kicker">你的城市通行小卡</p>
           <h2>交通票證與支付工具<small>Transit cards & payment</small></h2>
           <p>
-            悠遊卡與一卡通都是感應式儲值卡，可用於台灣多數捷運、公車、臺鐵部分服務及合作商店小額付款。
+            悠遊卡與一卡通都是感應式儲值卡，可用於臺灣多數捷運、公車、臺鐵部分服務及合作商店小額付款。
           </p>
           <p class="en">
             EasyCard and iPASS are reloadable contactless cards accepted on most
@@ -107,7 +109,7 @@
               <span>悠遊卡</span><small>EasyCard</small><i>●)))</i>
             </div>
             <h3>悠遊卡 <small>EasyCard</small></h3>
-            <p>北台灣最常見，臺北捷運各站及四大便利商店都容易買到。</p>
+            <p>北臺灣最常見，臺北捷運各站及四大便利商店都容易買到。</p>
             <p class="en">
               Especially common in northern Taiwan and easy to find at Taipei
               Metro stations and major convenience stores.
@@ -118,7 +120,7 @@
               <span>一卡通</span><small>iPASS</small><i>●)))</i>
             </div>
             <h3>一卡通 <small>iPASS</small></h3>
-            <p>全台大眾運輸皆廣泛使用，也可在捷運服務台與便利商店購買。</p>
+            <p>全臺大眾運輸皆廣泛使用，也可在捷運服務台與便利商店購買。</p>
             <p class="en">
               Widely accepted on public transport across Taiwan and sold at
               metro service counters and convenience stores.
@@ -127,7 +129,7 @@
         </div>
         <div class="buy-reload">
           <article>
-            <span class="mini-icon">買</span>
+            <span class="mini-icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-store"></use></svg></span>
             <h3>哪裡買？<small>Where to buy</small></h3>
             <ul>
               <li>7-ELEVEN、全家、萊爾富、OK 超商</li>
@@ -140,7 +142,7 @@
             </p>
           </article>
           <article>
-            <span class="mini-icon">＋</span>
+            <span class="mini-icon"><svg class="gm-icon" aria-hidden="true"><use href="#i-plus-circle"></use></svg></span>
             <h3>怎麼加值？<small>How to reload</small></h3>
             <ul>
               <li>
@@ -178,7 +180,7 @@
             <div class="mode bus-mode">BUS</div>
             <h3>搭公車 <small>Taking the bus</small></h3>
             <ol>
-              <li>用 Google Maps、台北等公車 App 或站牌確認路線與方向。</li>
+              <li>用 Google Maps、臺北等公車 App 或站牌確認路線與方向。</li>
               <li>看到公車接近時揮手示意，排隊上車。</li>
               <li><strong>上車刷卡</strong>，螢幕與提示音確認成功。</li>
               <li>快到站時按下車鈴，提早移動到車門附近。</li>
@@ -246,7 +248,7 @@
       </section>
       <section id="dorm" class="dorm">
         <header>
-          <p class="kicker">從住處開始認識台北</p>
+          <p class="kicker">從住處開始認識臺北</p>
           <h2>國際學人會館交通<small>International House transport</small></h2>
           <p class="address">
             臺北市中山區復興北路 430 巷 1 號 2 樓<br /><span
@@ -360,10 +362,12 @@
       </section>
     </main>
     <footer>
-      <p>刷對卡、看對方向，台北很快就會變成你的日常。</p>
+      <p>刷對卡、看對方向，臺北很快就會變成你的日常。</p>
       <p class="en">
         Tap correctly, follow the signs, and Taipei will soon feel familiar.
       </p>
     </footer>
+    <script src="../shared/icons.js"></script>
+    <script src="../shared/page.js"></script>
   </body>
 </html>

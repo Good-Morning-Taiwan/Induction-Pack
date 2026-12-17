@@ -1,17 +1,7 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
-:root {
-  --ink: #173b3a;
-  --muted: #5f7977;
-  --teal: #087d71;
-  --deep: #075853;
-  --aqua: #d9f3ed;
-  --coral: #f4765e;
-  --yellow: #ffc857;
-  --blue: #2e77b8;
-  --red: #d8473f;
-  --paper: #fffdf7;
-  --line: #d9eae6;
-}
+﻿/*
+ * Page styles. Colours and fonts come from shared/tokens.css.
+ */
+
 * {
   box-sizing: border-box;
 }

@@ -6,10 +6,12 @@
     <link rel="icon" type="image/png" href="../logo.png" />
     <meta
       name="description"
-      content="台灣便利商店、全聯與樂家康的中英雙語購物指南"
+      content="臺灣便利商店、全聯與樂家康的中英雙語購物指南"
     />
     <title>日常採買｜Daily Shopping</title>
+    <link rel="stylesheet" href="../shared/tokens.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../shared/page.css" />
   </head>
   <body>
     <main>
@@ -18,7 +20,7 @@
           <p class="eyebrow">生活不迷路 · ISLAND LIFE, MADE EASY</p>
           <h1>日常採買<br /><span>Daily Shopping</span></h1>
           <p class="lead">
-            從深夜買宵夜、寄包裹，到每週補足生鮮食材，一次認識台灣最常見的採買地點。
+            從深夜買宵夜、寄包裹，到每週補足生鮮食材，一次認識臺灣最常見的採買地點。
           </p>
           <p class="en">
             From late-night snacks and parcel pickup to your weekly grocery run,
@@ -132,7 +134,7 @@
         </div>
         <div class="cards">
           <article>
-            <span>🍙</span>
+            <span class="badge"><svg class="gm-icon" aria-hidden="true"><use href="#i-riceball"></use></svg></span>
             <h3>即食餐點 <small>Ready-to-eat meals</small></h3>
             <p>
               御飯糰、便當、關東煮、茶葉蛋與咖啡；多數微波食品可請店員加熱。
@@ -143,7 +145,7 @@
             </p>
           </article>
           <article>
-            <span>📦</span>
+            <span class="badge"><svg class="gm-icon" aria-hidden="true"><use href="#i-parcel"></use></svg></span>
             <h3>取貨與寄件 <small>Parcel services</small></h3>
             <p>
               網購可選超商取貨，也能用店到店寄包裹。取貨常需出示證件或提供手機末三碼。
@@ -154,7 +156,7 @@
             </p>
           </article>
           <article>
-            <span>🧾</span>
+            <span class="badge"><svg class="gm-icon" aria-hidden="true"><use href="#i-receipt"></use></svg></span>
             <h3>繳費與列印 <small>Bills & printing</small></h3>
             <p>
               可繳水電、電信帳單；ibon、FamiPort 等機台也能列印、掃描、購票。
@@ -165,7 +167,7 @@
             </p>
           </article>
           <article>
-            <span>💳</span>
+            <span class="badge"><svg class="gm-icon" aria-hidden="true"><use href="#i-card"></use></svg></span>
             <h3>付款與提款 <small>Payment & ATM</small></h3>
             <p>
               常見現金、信用卡、悠遊卡或行動支付；各店支援不同，店內通常也有
@@ -223,7 +225,7 @@
                 <h3>全聯福利中心<small>PX Mart</small></h3>
               </div>
               <ul>
-                <li><strong>適合：</strong>日常生鮮、台灣品牌、促銷品</li>
+                <li><strong>適合：</strong>日常生鮮、臺灣品牌、促銷品</li>
                 <li>
                   <strong>特色：</strong>分店密集，價格親民，可使用 PX
                   Pay／福利卡
@@ -397,10 +399,12 @@
       </section>
     </main>
     <footer>
-      慢慢逛、放心問，你很快就會找到自己的台灣生活節奏。<small
+      慢慢逛、放心問，你很快就會找到自己的臺灣生活節奏。<small
         >Take your time, ask when unsure, and find your rhythm in Taiwan.</small
       >
     </footer>
     <script src="script.js"></script>
+    <script src="../shared/icons.js"></script>
+    <script src="../shared/page.js"></script>
   </body>
 </html>
