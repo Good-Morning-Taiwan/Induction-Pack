@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Page styles. Colours and fonts come from shared/tokens.css.
  */
 
@@ -388,6 +388,17 @@ header > p:not(.kicker) {
 .tpass-grid article:first-child { border-top: 6px solid var(--coral); }
 .tpass-grid article:last-child { border-top: 6px solid var(--teal); }
 .tpass .en, .tpass .source-note { color: var(--muted); }
+.fare-benefits { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.fare-benefits article { padding: 30px; border: 1px solid #e8e2c9; border-radius: 26px; background: #fff; }
+.fare-benefits article:first-child { border-top: 6px solid var(--teal); }
+.fare-benefits article:last-child { border-top: 6px solid var(--coral); }
+.fare-benefits h3 { margin: 0 0 13px; font-size: 1.4rem; }
+.fare-benefits h3 small { display: block; color: var(--teal); font: 700 .76rem "DM Sans"; }
+.fare-benefits p { margin: 9px 0; }
+.fare-benefits ul { margin: 0; padding-left: 1.3rem; }
+.fare-benefits li { margin: 7px 0; }
+.fare-benefits a { display: inline-block; margin-top: 8px; padding: 9px 14px; border-radius: 999px; color: #fff; background: var(--deep); text-decoration: none; font-weight: 900; }
+.fare-benefits a:hover, .fare-benefits a:focus-visible { background: var(--teal); }
 .tpass-links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
 .tpass-links a { padding: 10px 16px; border-radius: 999px; color: #fff; background: var(--deep); text-decoration: none; font-weight: 900; }
 .tpass-links a:hover, .tpass-links a:focus-visible { background: var(--teal); }
@@ -592,6 +603,7 @@ footer .en {
   .card-grid,
   .buy-reload,
   .tpass-summary,
+  .fare-benefits,
   .tpass-grid,
   .ride-grid,
   .ride-cols,
