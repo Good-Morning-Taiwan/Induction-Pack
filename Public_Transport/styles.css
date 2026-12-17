@@ -250,6 +250,14 @@ header > p:not(.kicker) {
   margin: 22px 0 0;
   font-size: 0.85rem;
 }
+.card-grid .image-credit {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.card-grid .image-credit a {
+  color: var(--teal);
+}
 .card-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -273,11 +281,37 @@ header > p:not(.kicker) {
   color: #fff;
   overflow: hidden;
 }
+.easy .card-sample,
+.ipass .card-sample {
+  border: 1px solid var(--line);
+  background: #fff center no-repeat;
+}
+/* 圖檔已裁切：悠遊卡貼齊圖形，一卡通下方留透明空白，讓文字列落在圖片中線；置中後兩邊文字對齊。寬度比例讓兩邊字級相近 */
 .easy .card-sample {
-  background: linear-gradient(135deg, #168c7e, #075853);
+  background-image: url("images/easycard-logo.svg");
+  background-size: min(320px, 82%) auto;
 }
 .ipass .card-sample {
-  background: linear-gradient(135deg, #3186c8, #2259a2);
+  background-image: url("images/ipass-logo.png");
+  background-size: min(290px, 74%) auto;
+}
+/* 官方標誌已含卡名，文字改為僅供螢幕閱讀器 */
+.easy .card-sample > *,
+.ipass .card-sample > * {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.easy .card-sample > i,
+.ipass .card-sample > i {
+  display: none;
+}
+.easy .card-sample::after,
+.ipass .card-sample::after {
+  display: none;
 }
 .card-sample::after {
   content: "";
