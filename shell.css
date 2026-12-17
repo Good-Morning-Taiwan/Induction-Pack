@@ -98,7 +98,7 @@ nav,
 }
 /* Narrower desktops: the English name sits under the Chinese one so all
    ten buttons still fit on one line. */
-@media (min-width: 1025px) and (max-width: 1640px) {
+@media (min-width: 1025px) and (max-width: 1840px) {
   .nav-link {
     padding: 5px 13px;
     line-height: 1.2;
@@ -113,6 +113,15 @@ nav,
   .nav-link {
     padding: 5px 10px;
     font-size: 0.82rem;
+  }
+}
+/* Just above the mobile menu: tighter spacing so nothing wraps */
+@media (min-width: 1025px) and (max-width: 1140px) {
+  .nav-list {
+    gap: 5px;
+  }
+  .nav-link {
+    padding: 5px 8px;
   }
 }
 /* Stacked frames, added by main.js: the next page loads hidden, then
